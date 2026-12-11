@@ -1,49 +1,30 @@
-# 🧮 Multiplicação de Matrizes $N$-Dimensionais em C
+# Multiplicação de Matrizes 2D com Recursão e Ponteiros em C
 
-Implementação estruturada em C para multiplicação de matrizes de $N$ dimensões arbitrárias definidas em tempo de execução. O projeto aplica conceitos fundamentais de sistemas e algoritmos: **alocação dinâmica de memória**, **linearização de vetores** e **recursão**.
+Projeto desenvolvido em linguagem C para a avaliação **AV1 (20% da nota)**, implementando o produto entre duas matrizes bidimensionais $A_{m \times n}$ e $B_{n \times r}$, resultando na matriz $C_{m \times r}$.
 
----
+## 🎯 Objetivos Acadêmicos
+* **Alocação Dinâmica de Memória:** Uso de `malloc` e `free` para gerenciar matrizes em blocos contínuos de memória (`double *`), evitando fragmentação.
+* **Aritmética de Ponteiros:** Mapeamento linear 2D $\rightarrow$ 1D utilizando a fórmula de deslocamento `*(mat + i * colunas + j)`.
+* **Recursão:** Substituição dos laços iterativos tradicionais ($i, j, k$) por uma única função recursiva que controla a travessia de linhas, colunas e o somatório do produto escalar.
 
-## 🎯 Requisitos Técnicos Atendidos
+## 📐 Modelagem Matemática e Memória
 
-* **Alocação Dinâmica:** Toda a memória para dados, metadados de dimensões e vetores auxiliares de coordenadas é alocada dinamicamente em tempo de execução.
-* **Manipulação de Vetores:** Os dados $N$-dimensionais são armazenados de forma contígua em um vetor 1D, indexados matematicamente via vetores de `dimensoes` e `strides`.
-* **Recursão:** Utilizada para substituir laços aninhados de profundidade variável, permitindo percorrer qualquer quantidade $N$ de eixos sem alterar o código-fonte.
+Cada matriz de dimensões $\text{linhas} \times \text{colunas}$ é armazenada como um vetor unidimensional contínuo de tamanho $\text{linhas} \times \text{colunas}$.
 
----
+Para acessar o elemento na linha $i$ e coluna $j$:
+$$\text{Endereço} = \text{base} + (i \times \text{colunas}) + j$$
 
-## 🏗️ Arquitetura Sugerida do Projeto
+Para a multiplicação $C = A \times B$:
+$$C[i][j] = \sum_{k=0}^{n-1} A[i][k] \cdot B[k][j]$$
 
-```text
-matriz-nd-c/
-├── include/
-│   └── matriz_nd.h       # Definição da struct MatrizND e protótipos
-├── src/
-│   ├── matriz_nd.c       # Alocação, cálculo de strides e multiplicação recursiva
-│   ├── io.c              # Leitura de parâmetros e impressão recursiva de fatias
-│   └── main.c            # Fluxo principal e orquestração
-├── Makefile              # Automação da compilação
-├── README.md             # Documentação geral do projeto
-└── ROADMAP.md            # Cronograma e checklist de desenvolvimento
-```
+## ⚙️ Estrutura do Código
+* `alocar_matriz`: Reserva o bloco contínuo de memória e valida o ponteiro retornado.
+* `ler_matriz`: Preenche os valores via entrada padrão utilizando deslocamento de ponteiros.
+* `multiplicar_recursivo`: Executa o cálculo completo percorrendo recursivamente as linhas ($i$), colunas ($j$) e o índice de acumulação ($k$).
+* `imprimir_matriz`: Exibe a matriz formatada no terminal.
 
----
+## 🚀 Como Compilar e Executar
 
-## 🧠 Como a Lógica Funciona
-
-### 1. Representação em Memória (Linearização)
-Em vez de utilizar ponteiros de múltiplos níveis (`double ***...`), cada matriz $N$-D é representada por uma estrutura contendo:
-* `double *dados`: vetor linear contíguo com tamanho $\prod_{k=0}^{N-1} D_k$.
-* `int *dimensoes`: vetor de tamanho $N$ com o tamanho de cada eixo.
-* `int *strides`: vetor de tamanho $N$ indicando quantos elementos pular no vetor `dados` ao incrementar o índice de cada eixo.
-
-### 2. Travessia Recursiva
-Como $N$ é conhecido apenas durante a execução, uma função recursiva recebe um vetor `int *coordenadas_atuais` e o índice do eixo atual (`eixo`):
-* **Passo Recursivo (`eixo < N - 2`):** Itera de $0$ até `dimensoes[eixo] - 1`, atualiza `coordenadas_atuais[eixo]` e chama a si mesma para `eixo + 1`.
-* **Caso Base (`eixo == N - 2`):** Com os índices externos fixados, realiza o somatório tradicional de multiplicação de matrizes nos dois últimos eixos.
-
----
-
-## 📋 Acompanhamento
-
-Consulte o arquivo [ROADMAP.md](./ROADMAP.md) para acompanhar o progresso detalhado de cada fase de implementação e validação.
+```bash
+gcc main.c -o multiplicacao_matrizes -Wall -Wextra
+./multiplicacao_matrizes
