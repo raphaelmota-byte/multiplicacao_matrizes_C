@@ -1,12 +1,6 @@
 ---
 
 ### `ROADMAP.md`
-
-```markdown
-# Roadmap do Projeto — Multiplicação de Matrizes 2D (AV1)
-
-Planejamento em 4 etapas para implementação, validação e entrega do trabalho de multiplicação de matrizes $A_{m \times n} \times B_{n \times r}$ em C.
-
 ---
 
 ## Fase 1: Modelagem e Gerenciamento de Memória
