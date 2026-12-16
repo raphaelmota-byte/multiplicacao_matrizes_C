@@ -4,19 +4,19 @@
 ---
 
 ## Fase 1: Modelagem e Gerenciamento de Memória
-- [x] Definir representação linearizada das matrizes 2D usando ponteiro simples (`double *`).
+- [] Definir representação linearizada das matrizes 2D usando ponteiro simples (`double *`).
 - [x] Implementar função de alocação dinâmica (`malloc`) com verificação de falha (`NULL`).
 - [x] Garantir a liberação completa de memória (`free`) ao encerrar o programa.
 
 ## Fase 2: Entrada, Saída e Aritmética de Ponteiros
 - [x] Implementar leitura de dimensões ($m, n, r$) com validação de compatibilidade ($A_{m \times n}$ e $B_{n \times r}$).
-- [x] Implementar leitura de elementos utilizando aritmética de ponteiros (`*(mat + i * colunas + j)`).
-- [x] Implementar impressão formatada das matrizes de entrada e da matriz resultante $C_{m \times r}$.
+- [] Implementar leitura de elementos utilizando aritmética de ponteiros (`*(mat + i * colunas + j)`).
+- [] Implementar impressão formatada das matrizes de entrada e da matriz resultante $C_{m \times r}$.
 
 ## Fase 3: Motor Recursivo de Multiplicação
-- [x] Substituir os laços aninhados ($i, j, k$) pela função `multiplicar_recursivo`.
-- [x] Definir caso base de parada quando todas as linhas $m$ forem processadas ($i \ge m$).
-- [x] Implementar transição recursiva entre colunas ($j \rightarrow j + 1$) e linhas ($i \rightarrow i + 1$) zerando o acumulador `soma`.
+- [] Substituir os laços aninhados ($i, j, k$) pela função `multiplicar_recursivo`.
+- [] Definir caso base de parada quando todas as linhas $m$ forem processadas ($i \ge m$).
+- [] Implementar transição recursiva entre colunas ($j \rightarrow j + 1$) e linhas ($i \rightarrow i + 1$) zerando o acumulador `soma`.
 
 ## Fase 4: Testes e Revisão para Entrega (AV1)
 - [ ] Testar com matrizes quadradas simples (ex: $2 \times 2$ e $3 \times 3$) e conferir resultados manualmente.
