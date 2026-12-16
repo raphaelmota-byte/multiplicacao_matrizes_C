@@ -1,5 +1,85 @@
+
 #include <stdio.h>
+#include  <stdlib.h>
+#define MAX_DIM 10000
+
+typedef struct 
+{
+    int qnt_linha ;
+    int qnt_coluna;
+    int **p_valores ;
+}Matriz;
+
+int ler_tamanho(Matriz *mat){
+    //limites de dimensoes aceitas: 0 <-> MAX_DIM
+    //o scanf se não receber um inteiro retorna 0
+
+    printf("digite a quantidade de linhas da matriz: ");
+    if (scanf("%d" , &(mat -> qnt_linha)) != 1 || mat ->qnt_linha <= 0 || mat ->qnt_linha >= MAX_DIM){
+        return 0 ;
+    }
+
+    printf("digite a quantidade de colunas: ");
+    if (scanf("%d" , &(mat -> qnt_coluna)) != 1 || mat -> qnt_coluna <= 0 || mat ->qnt_linha >= MAX_DIM){
+        return 0;
+    }
+
+    return 1 ;
+
+}
+void liberar_matriz(Matriz *mat) {
+    if (mat == NULL) return;
+
+    if (mat->p_valores != NULL) {
+        for (int i = 0; i < mat->qnt_linha; i++) {
+            free(mat->p_valores[i]);
+        }
+        free(mat->p_valores);
+    }
+    free(mat);
+}
+
+Matriz *criar_matriz(void){
+
+    Matriz *p_mat = malloc(sizeof(Matriz));
+    //verifica se teve memoria para a alocacao
+    if (p_mat == NULL){
+        return NULL;   
+    }
+
+    //verifica se os tamanhos são validos
+    if (ler_tamanho(p_mat) == 0){
+        free(p_mat);
+        return NULL ;
+    }
+
+    //alocao de memoria do vetor de ponteiros (linhas):
+    p_mat -> p_valores = calloc(p_mat -> qnt_linha , sizeof(int *));
+    if (p_mat -> p_valores == NULL){
+        free(p_mat);
+        return NULL;
+    }
+    //alocacao de memoria dos ponteiros/vetores  (colunas):
+    for (int i=0 ; i < p_mat ->qnt_linha ; i++){
+        p_mat->p_valores[i] = calloc(p_mat ->qnt_coluna , sizeof(int));
+        if( p_mat->p_valores[i] == NULL){
+            p_mat->qnt_linha = i; // Ajusta para liberar apenas as linhas ja alocadas
+            liberar_matriz(p_mat);
+            return NULL;
+        }
+    }
+
+    return p_mat ;
+}
 
 int main(){
-    printf("hello world");
+    Matriz *p_matriz = criar_matriz();
+    if (p_matriz == NULL){
+        printf("erro ao realizar a alocacao de memoria!\n");
+        exit(1);
+    }
+
+    printf("qnt de linhas: %d | qnt de colunas: %d\n" , p_matriz -> qnt_linha , p_matriz -> qnt_coluna);
+
+
 }
