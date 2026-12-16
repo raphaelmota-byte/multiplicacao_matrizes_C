@@ -20,7 +20,7 @@ int ler_tamanho(Matriz *mat){
     }
 
     printf("digite a quantidade de colunas: ");
-    if (scanf("%d" , &(mat -> qnt_coluna)) != 1 || mat -> qnt_coluna <= 0 || mat ->qnt_linha >= MAX_DIM){
+    if (scanf("%d" , &(mat -> qnt_coluna)) != 1 || mat -> qnt_coluna <= 0 || mat ->qnt_coluna >= MAX_DIM){
         return 0;
     }
 
@@ -80,6 +80,7 @@ int main(){
     }
 
     printf("qnt de linhas: %d | qnt de colunas: %d\n" , p_matriz -> qnt_linha , p_matriz -> qnt_coluna);
+    liberar_matriz(p_matriz);
 
 
 }
