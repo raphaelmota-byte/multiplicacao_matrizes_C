@@ -1,6 +1,6 @@
 
 #include <stdio.h>
-#include  <stdlib.h>
+#include <stdlib.h>
 #define MAX_DIM 10000
 
 typedef struct 
@@ -27,26 +27,15 @@ int ler_tamanho(Matriz *mat){
     return 1 ;
 
 }
-void liberar_matriz(Matriz *mat) {
-    if (mat == NULL) return;
-
-    if (mat->p_valores != NULL) {
-        for (int i = 0; i < mat->qnt_linha; i++) {
-            free(mat->p_valores[i]);
-        }
-        free(mat->p_valores);
-    }
-    free(mat);
-}
 
 Matriz *criar_matriz(void){
-
+    
     Matriz *p_mat = malloc(sizeof(Matriz));
     //verifica se teve memoria para a alocacao
     if (p_mat == NULL){
         return NULL;   
     }
-
+    
     //verifica se os tamanhos são validos
     if (ler_tamanho(p_mat) == 0){
         free(p_mat);
@@ -71,15 +60,48 @@ Matriz *criar_matriz(void){
 
     return p_mat ;
 }
+void liberar_matriz(Matriz *mat) {
+    if (mat == NULL) return;
 
+    if (mat->p_valores != NULL) {
+        for (int i = 0; i < mat->qnt_linha; i++) {
+            free(mat->p_valores[i]);
+        }
+        free(mat->p_valores);
+    }
+    free(mat);
+}
+
+int verificar_calculo(Matriz *mat_1 , Matriz *mat_2 ){
+    int num_coluna = mat_1 ->qnt_coluna;
+    int num_linha = mat_2 ->qnt_linha ;
+    if (num_coluna != num_linha){
+        return 0;
+    }
+    return 1;
+
+}
 int main(){
+
     Matriz *p_matriz = criar_matriz();
-    if (p_matriz == NULL){
-        printf("erro ao realizar a alocacao de memoria!\n");
+    Matriz *p_matriz_2 = criar_matriz() ;
+
+    if (p_matriz == NULL || p_matriz_2 == NULL){
+        printf("erro ao criar a matriz!\n");
         exit(1);
     }
 
+    int resposta = verificar_calculo(p_matriz , p_matriz_2);
+    if (resposta == 1){
+        printf("operacao permitida\n");
+    }
+    else{
+        printf("operacao negada\n");
+    }
+
+
     printf("qnt de linhas: %d | qnt de colunas: %d\n" , p_matriz -> qnt_linha , p_matriz -> qnt_coluna);
+    printf("qnt de linhas: %d | qnt de colunas: %d\n" , p_matriz_2 -> qnt_linha , p_matriz -> qnt_coluna);
     liberar_matriz(p_matriz);
 
 

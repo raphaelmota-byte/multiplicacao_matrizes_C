@@ -7,7 +7,7 @@
 
 ## Fase 2: Entrada, Saída e Aritmética de Ponteiros
 - [x] Implementar `ler_tamanho` com validação de tipo (`scanf == 1`) e limites (`0 < dim < MAX_DIM`) — *corrigir typo `qnt_coluna >= MAX_DIM`*.
-- [ ] Adaptar criação/validação para duas matrizes ($A_{m \times n}$ e $B_{n \times r}$) garantindo compatibilidade ($A.\text{colunas} == B.\text{linhas}$).
+- [x] Adaptar criação/validação para duas matrizes ($A_{m \times n}$ e $B_{n \times r}$) garantindo compatibilidade ($A.\text{colunas} == B.\text{linhas}$).
 - [ ] Implementar leitura dos elementos (`ler_elementos`) utilizando aritmética de ponteiros (`*(*(mat->p_valores + i) + j)`).
 - [ ] Implementar impressão formatada (`imprimir_matriz`) para exibir $A$, $B$ e a resultante $C_{m \times r}$.
 
