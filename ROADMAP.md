@@ -9,7 +9,7 @@
 - [x] Implementar `ler_tamanho` com validação de tipo (`scanf == 1`) e limites (`0 < dim < MAX_DIM`) — *corrigir typo `qnt_coluna >= MAX_DIM`*.
 - [x] Adaptar criação/validação para duas matrizes ($A_{m \times n}$ e $B_{n \times r}$) garantindo compatibilidade ($A.\text{colunas} == B.\text{linhas}$).
 - [x] Implementar leitura dos elementos (`ler_elementos`) utilizando aritmética de ponteiros (`*(*(mat->p_valores + i) + j)`).
-- [ ] Implementar impressão formatada (`imprimir_matriz`) para exibir $A$, $B$ e a resultante $C_{m \times r}$.
+- [x] Implementar impressão formatada (`imprimir_matriz`) para exibir $A$, $B$ e a resultante $C_{m \times r}$.
 
 ## Fase 3: Motor Recursivo de Multiplicação
 - [ ] Criar função `multiplicar_matrizes` que aloca a matriz resultante $C_{m \times r}$ e aciona a recursão.
