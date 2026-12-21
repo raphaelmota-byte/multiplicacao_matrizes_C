@@ -53,3 +53,25 @@ void limpar_buffer(void) {
     int c; // int (não char) para detectar EOF corretamente
     while ((c = getchar()) != '\n' && c != EOF); // Corpo vazio: apenas consome e descarta
 }
+
+
+int ler_tamanho(Matriz *mat) {
+    return ler_dimensao("Linhas: ", &mat->qnt_linha) &&
+           ler_dimensao("Colunas: ", &mat->qnt_coluna);
+}
+
+
+void ler_elementos(Matriz *mat){
+    for(int i=0 ; i < mat->qnt_linha ; i++){
+        for(int j=0 ; j < mat ->qnt_coluna ; j++){
+            //mat  -> p_valores eh o endereco que comeca o vetor dos ponteiros (as linhas)
+            //mat  -> p_valores + i eh o endereco mais i pulos na memoria
+            //*(mat  -> p_valores + i) eh o conteúdo dessa posição(ponteiro interno)
+            //*(mat  -> p_valores + i) + j eh a memoria do ponteiro interno mais J pulos 
+            //*(*(mat  -> p_valores + i) + j) eh o conteudo do ponteiro interno na posicao J
+
+            printf("digite o conteudo da matriz na posicao [%d][%d]\n" , i+1 , j+1);
+           *(*(mat ->p_valores + i) + j) = ler_double();
+        }
+    }
+}

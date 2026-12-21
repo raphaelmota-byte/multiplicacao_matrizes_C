@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "matriz.h"
-
+#include "entrada.h"
 int main(){
 
     Matriz *p_matriz = criar_matriz();
