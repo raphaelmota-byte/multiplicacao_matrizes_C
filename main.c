@@ -9,7 +9,7 @@ typedef struct
 {
     int qnt_linha ;
     int qnt_coluna;
-    int **p_valores ;
+    double **p_valores ;
 }Matriz;
 
 
@@ -79,21 +79,21 @@ Matriz *criar_matriz(void){
     }
 
     //alocao de memoria do vetor de ponteiros (linhas):
-    p_mat -> p_valores = calloc(p_mat -> qnt_linha , sizeof(int *));
+    p_mat -> p_valores = calloc(p_mat -> qnt_linha , sizeof(*p_mat->p_valores));
     if (p_mat -> p_valores == NULL){
         free(p_mat);
         return NULL;
     }
     //alocacao de memoria dos ponteiros/vetores  (colunas):
     for (int i=0 ; i < p_mat ->qnt_linha ; i++){
-        p_mat->p_valores[i] = calloc(p_mat ->qnt_coluna , sizeof(int));
+        p_mat->p_valores[i] = calloc(p_mat ->qnt_coluna , sizeof(*p_mat->p_valores[i]));
         if( p_mat->p_valores[i] == NULL){
             p_mat->qnt_linha = i; // Ajusta para liberar apenas as linhas ja alocadas
             liberar_matriz(p_mat);
             return NULL;
         }
     }
-
+    
     return p_mat ;
 }
 
@@ -150,7 +150,7 @@ void imprimir_matriz(Matriz *mat) {
 
     for (int i = 0; i < mat->qnt_linha; i++) {
         for (int j = 0; j < mat->qnt_coluna; j++) {
-            printf("%2d ", *(*(mat->p_valores + i) + j));
+            printf("%8.2f ", *(*(mat->p_valores + i) + j));
         }
         printf("\n"); // Quebra de linha ao final de cada linha da matriz
     }
