@@ -82,6 +82,6 @@ gcc -Wall -Wextra -pedantic -Iinclude src/main.c src/matriz.c src/entrada.c -o m
 
 Detalhes em [`ROADMAP.md`](./ROADMAP.md).
 - [x] **Fase 1:** Modelagem e Gerenciamento de Memória
-- [ ] **Fase 2:** Entrada, Saída e Aritmética de Ponteiros *(em andamento)*
+- [x] **Fase 2:** Entrada, Saída e Aritmética de Ponteiros *(em andamento)*
 - [ ] **Fase 3:** Motor Recursivo de Multiplicação
 - [ ] **Fase 4:** Testes e Revisão para Entrega (AV1)
