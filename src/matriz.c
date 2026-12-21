@@ -1,50 +1,10 @@
-
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdio.h>
-#include <string.h>
-#define MAX_DIM 10000
-
-typedef struct 
-{
-    int qnt_linha ;
-    int qnt_coluna;
-    double **p_valores ;
-}Matriz;
-
+#include "matriz.h"
+#include "entrada.h"
 
 //ler um numero entre 1 e max_dim e o valida
-int ler_dimensao(const char *mensagem , int *destino){
-    char linha[64] ;//um vetor de caracteres (string) com ate 63 possiveis char + \n
-    int valor ;
-    char extra ;
-
-    while(1){
-        printf(mensagem);
-
-        if (fgets(linha , sizeof(linha) , stdin) == NULL){
-            //faz a leitura da entrada de forma segura , retorna null em casa de Ctrl Z ou Ctrl D por exemplo
-            //sua estrutura é fgets(ponteiro para string , numero maximo de caracteres que podem ser lidos , de onde ler)
-            return 0;
-        }
-        if (strchr(linha, '\n') == NULL){ //encontra a primeira ocorrencia do caractere , nesse caso  o \n
-            int c, sobrou = 0;
-            while ((c = getchar()) != '\n' && c != EOF) //percorre a string char a char procurando o \n 
-                sobrou = 1; //faz o tratamento caso não ache
-            if (sobrou) {
-                printf("Entrada longa demais!\n");
-                continue;
-            }
-        }
-        if (sscanf(linha, "%d %c", &valor, &extra) == 1 && //sscanf = string scanf -> serve para ler textos que já estao na memoria
-            valor >= 1 && valor <= MAX_DIM) {
-            *destino = valor;
-            return 1;
-        }
-        printf("Valor invalido! Use de 1 a %d.\n", MAX_DIM);
-    }
-}
-
+    
 
 int ler_tamanho(Matriz *mat) {
     return ler_dimensao("Linhas: ", &mat->qnt_linha) &&
@@ -106,25 +66,9 @@ int verificar_calculo(Matriz *mat_1 , Matriz *mat_2 ){
     return 1;
 
 }
-// Descarta caracteres residuais no stdin até '\n' ou EOF (evita loop infinito)
-void limpar_buffer(void) {
-    int c; // int (não char) para detectar EOF corretamente
-    while ((c = getchar()) != '\n' && c != EOF); // Corpo vazio: apenas consome e descarta
-}
 
-double ler_double(){
-    double valor ;
-    char extra ;
-    while(1){
-        if (scanf("%lf%c" , &valor , &extra) == 2 && extra == '\n'){
-            return valor;
-        }
-        else{
-            printf("Entrada invalida! Digite apenas numeros inteiros ou double: ");
-            limpar_buffer();
-        }
-    }
-}
+
+
 
 void ler_elementos(Matriz *mat){
     for(int i=0 ; i < mat->qnt_linha ; i++){
@@ -156,31 +100,3 @@ void imprimir_matriz(Matriz *mat) {
     }
 }
 
-
-int main(){
-
-    Matriz *p_matriz = criar_matriz();
-    // Matriz *p_matriz_2 = criar_matriz() ;
-
-    if (p_matriz == NULL || p_matriz == NULL){
-        printf("erro ao criar a matriz!\n");
-        exit(1);
-        liberar_matriz(p_matriz);
-    }
-
-    // int resposta = verificar_calculo(p_matriz , p_matriz_2);
-    // if (resposta == 1){
-    //     printf("operacao permitida\n");
-    // }
-    // else{ 
-    //     printf("operacao negada\n");
-    // }
-
-
-    // printf("qnt de linhas: %d | qnt de colunas: %d\n" , p_matriz -> qnt_linha , p_matriz -> qnt_coluna);
-    // printf("qnt de linhas: %d | qnt de colunas: %d\n" , p_matriz_2 -> qnt_linha , p_matriz -> qnt_coluna);
-    ler_elementos(p_matriz);
-    imprimir_matriz(p_matriz);
-
-
-}
